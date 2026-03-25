@@ -278,10 +278,10 @@
           aliases = [ "vim" ];
 
           # :help nixCats.flake.outputs.settings for all of the settings available
-          wrapRc = false;
+          wrapRc = true;
           # wrapRc = "WRAPNEOVIM";
           # configDirName = "nixCats-nvim";
-          unwrappedCfgPath = "/Users/antoine.carnec/non-work/nvim-nix/config";
+          # unwrappedCfgPath = "/Users/antoine.carnec/non-work/nvim-nix/config";
           # neovim-unwrapped = inputs.neovim-nightly-overlay.packages.${pkgs.system}.neovim;
           hosts.python3.enable = true;
           hosts.node.enable = true;
