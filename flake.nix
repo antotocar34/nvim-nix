@@ -107,6 +107,10 @@
         debug = with pkgs.vimPlugins; [
           nvim-nio
         ];
+        # not lazy-loaded: strudel.nvim's filetype autocmd breaks when lazy-loaded
+        strudel = [
+          (pkgs.callPackage ./derivations/strudel-nvim.nix {})
+        ];
         general = with pkgs.vimPlugins; {
           always = [
             lze
@@ -197,6 +201,7 @@
                 nix
                 lua
                 python
+                javascript
               ]
             ))
           ];
@@ -293,6 +298,7 @@
           python = true;
           rust = true;
           bquery = true;
+          strudel = true;
           debug = true;
           lspDebugMode = false;
 

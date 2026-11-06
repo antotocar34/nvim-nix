@@ -13,6 +13,10 @@ if ok then
   end, { desc = "dismiss notify popup and clear hlsearch" })
 end
 
+if nixCats('strudel') then
+  require('myLuaConf.plugins.strudel')
+end
+
 -- NOTE: you can check if you included the category with the thing wherever you want.
 -- if nixCats('general.extra') then
 -- end

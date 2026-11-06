@@ -23,6 +23,8 @@ return {
       vim.g.luasnip_disable_log = true
       local luasnip = require 'luasnip'
       require('luasnip.loaders.from_vscode').lazy_load()
+      -- Lua snippets in <config>/luasnippets/<filetype>.lua (e.g. strudel.lua)
+      require('luasnip.loaders.from_lua').lazy_load()
       luasnip.config.setup {}
 
       local ls = require('luasnip')
@@ -109,6 +111,9 @@ return {
         },
         sources = {
           default = { 'lsp', 'path' },
+          per_filetype = {
+            strudel = { 'snippets', 'buffer', 'path' },
+          },
           providers = {
             path = {
               score_offset = 50,
