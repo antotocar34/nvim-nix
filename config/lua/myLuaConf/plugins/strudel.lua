@@ -22,10 +22,20 @@ local function find_browser()
 end
 
 local strudel = require("strudel")
+local browser_data_dir = "~/.cache/strudel-nvim/"
 strudel.setup({
   browser_exec_path = find_browser(),
+  browser_data_dir = browser_data_dir,
   update_on_save = true,
 })
+
+-- strudel-highlight.nvim (in development, loaded from its checkout when present):
+-- highlights the parts of the code that are currently playing.
+local highlight_dev_dir = vim.fn.expand("~/non-work/strudl_neovim")
+if vim.fn.isdirectory(highlight_dev_dir .. "/lua/strudel-highlight") == 1 then
+  vim.opt.runtimepath:append(highlight_dev_dir)
+  require("strudel-highlight").setup({ browser_data_dir = browser_data_dir })
+end
 
 -- strudel.nvim marks *.str / *.std as javascript; use a dedicated filetype instead
 -- so strudel snippets/keymaps don't leak into regular JS buffers.
@@ -60,6 +70,7 @@ vim.api.nvim_create_autocmd("FileType", {
     map("n", "<localleader>s", strudel.stop, "stop")
     map("n", "<localleader>b", strudel.set_buffer, "sync this buffer")
     map("n", "<localleader>x", strudel.execute, "sync this buffer + update")
+    map("n", "<localleader>h", "<cmd>StrudelHighlightToggle<CR>", "toggle playing highlights")
     -- Same as the Strudel web editor: Ctrl-Enter evaluates, Ctrl-. stops
     map({ "n", "i" }, "<C-CR>", strudel.update, "update (evaluate)")
     map({ "n", "i" }, "<C-.>", strudel.stop, "stop")
