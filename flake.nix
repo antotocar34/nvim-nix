@@ -304,7 +304,7 @@
         };
         extra = {
           nixdExtras = {
-            nixpkgs = ''import ${toString pkgs.path} {}'';
+            nixpkgs = ''import ${nixpkgs.outPath} {}'';
             # or inherit nixpkgs;
           };
         };
