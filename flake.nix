@@ -2,7 +2,7 @@
   description = "Antoine's neovim config";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/e643668fd71b949c53f8626614b21ff71a07379d";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixCats.url = "github:BirdeeHub/nixCats-nvim"; 
 
     plugins-nord = {
