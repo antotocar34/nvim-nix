@@ -89,11 +89,8 @@
           pyright
         ];
         rust = with pkgs; [
+          # Only the LSP: rustc/cargo/clippy/rustfmt add ~1.5 GB; projects bring their own toolchain.
           rust-analyzer
-          rustc
-          rustfmt
-          clippy
-          cargo
         ];
         # and easily check if they are included in lua
         # format = with pkgs; [
