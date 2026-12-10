@@ -21,7 +21,6 @@ require('lze').load {
           -- Conform will run multiple formatters sequentially
           lua = { "stylua" },
           python = { "ruff" },
-          rust = { "rustfmt" },
           conform.setup()
           -- Use a sub-list to run only the first available formatter
           -- javascript = { { "prettierd", "prettier" } },

@@ -12,7 +12,6 @@
 }:
 let
 allPackages = {
-  bqls = pkgs.callPackage ./bqls.nix {};
 };
 in
 pkgs.symlinkJoin {

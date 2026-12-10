@@ -31,7 +31,6 @@ require('lze').load {
   { import = "myLuaConf.plugins.floaterm", },
   { import = "myLuaConf.plugins.vimslime", },
   { import = "myLuaConf.plugins.lualine", },
-  { import = "myLuaConf.plugins.bqls", },
   {
     -- TODO remove UI or reduce opacity
     "fidget.nvim",

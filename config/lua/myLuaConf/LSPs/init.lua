@@ -39,26 +39,6 @@ end
 -- for when you don't provide a filetype to trigger on yourself.
 -- nixCats gives us the paths, which is faster than searching the rtp!
 local old_ft_fallback = require('lze').h.lsp.get_ft_fallback()
-local function prefer_nix_store_cmd(bin)
-  local fallback
-  local path = vim.env.PATH or ''
-  for entry in string.gmatch(path, '([^:]+)') do
-    local candidate = entry .. '/' .. bin
-    if vim.fn.executable(candidate) == 1 then
-      if string.find(entry, '/nix/store/', 1, true) then
-        return candidate
-      end
-      fallback = fallback or candidate
-    end
-  end
-  local exepath = vim.fn.exepath(bin)
-  if exepath ~= '' then
-    return exepath
-  end
-  return fallback or bin
-end
-
-
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('myLuaConf.lsp.attach', { clear = true }),
   callback = function(args)
@@ -167,23 +147,6 @@ require('lze').load {
     -- if you don't provide the filetypes it asks lspconfig for them
     lsp = {
       filetypes = { "go", "gomod", "gowork", "gotmpl" },
-    },
-  },
-  {
-    "rust_analyzer",
-    for_cat = "rust",
-    -- lspconfig's default root_dir needs `cargo` on PATH (from the project's dev shell)
-    lsp = {
-      filetypes = { "rust" },
-      cmd = { prefer_nix_store_cmd('rust-analyzer') },
-      settings = {
-        ["rust-analyzer"] = {
-          updates = { checkOnStartup = false },
-          cargo = { allFeatures = true },
-          rustfmt = { overrideCommand = { "rustfmt" } },
-          diagnostics = { enable = true },
-        },
-      },
     },
   },
   {

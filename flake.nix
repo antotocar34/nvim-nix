@@ -16,11 +16,6 @@
       flake = false;
     };
 
-    plugins-bqls = {
-      url = "github:kitagry/bqls.nvim";
-      flake = false;
-    };
-
     plugins-snacks = {
       url = "github:folke/snacks.nvim";
       flake = false;
@@ -75,9 +70,6 @@
         debug = with pkgs; {
           go = [ delve ];
         };
-        bquery = [
-          (pkgs.callPackage ./derivations/bqls.nix {})
-        ];
         go = with pkgs; [
           gopls
           gotools
@@ -87,10 +79,6 @@
         python = with pkgs; [
           ruff
           pyright
-        ];
-        rust = with pkgs; [
-          # Only the LSP: rustc/cargo/clippy/rustfmt add ~1.5 GB; projects bring their own toolchain.
-          rust-analyzer
         ];
         # and easily check if they are included in lua
         # format = with pkgs; [
@@ -181,9 +169,6 @@
           lazydev-nvim
         ];
 
-        bquery = [
-          pkgs.neovimPlugins.bqls
-        ];
         general = {
           blink = with pkgs.vimPlugins; [
             luasnip
@@ -296,8 +281,6 @@
           format = true;
           neonixdev = true;
           python = true;
-          rust = true;
-          bquery = true;
           strudel = true;
           debug = true;
           lspDebugMode = false;
