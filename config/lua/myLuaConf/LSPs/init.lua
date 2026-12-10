@@ -39,15 +39,6 @@ end
 -- for when you don't provide a filetype to trigger on yourself.
 -- nixCats gives us the paths, which is faster than searching the rtp!
 local old_ft_fallback = require('lze').h.lsp.get_ft_fallback()
-local function rust_root_dir(fname)
-  local ok, util = pcall(require, 'lspconfig.util')
-  if ok then
-    local from_project = util.root_pattern('Cargo.toml', 'rust-project.json', '.git')(fname)
-    return from_project or util.path.dirname(fname)
-  end
-  return vim.fs.dirname(fname)
-end
-
 local function prefer_nix_store_cmd(bin)
   local fallback
   local path = vim.env.PATH or ''
@@ -181,28 +172,19 @@ require('lze').load {
   {
     "rust_analyzer",
     for_cat = "rust",
-    ft = "rust",
-    after = function()
-      vim.cmd.packadd('nvim-lspconfig')
-      local ok, lspconfig = pcall(require, 'lspconfig')
-      if not ok then
-        vim.notify('[nixCats] Failed to load lspconfig for rust_analyzer', vim.log.levels.ERROR)
-        return
-      end
-
-      lspconfig.rust_analyzer.setup {
-        cmd = { prefer_nix_store_cmd('rust-analyzer') },
-        root_dir = rust_root_dir,
-        settings = {
-          ["rust-analyzer"] = {
-            updates = { checkOnStartup = false },
-            cargo = { allFeatures = true },
-            rustfmt = { overrideCommand = { "rustfmt" } },
-            diagnostics = { enable = true },
-          },
+    -- lspconfig's default root_dir needs `cargo` on PATH (from the project's dev shell)
+    lsp = {
+      filetypes = { "rust" },
+      cmd = { prefer_nix_store_cmd('rust-analyzer') },
+      settings = {
+        ["rust-analyzer"] = {
+          updates = { checkOnStartup = false },
+          cargo = { allFeatures = true },
+          rustfmt = { overrideCommand = { "rustfmt" } },
+          diagnostics = { enable = true },
         },
-      }
-    end,
+      },
+    },
   },
   {
     -- TODO set python interpreter as root of filesystem in .venv/bin/python
